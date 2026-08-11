@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>list</title>
+<style>
+	table, tr, td, th {
+		border: 1px solid black;
+		border-collapse: collapse;
+	}
+	th, td{
+		padding: 10px;
+	}
+</style>
+</head>
+
+<body>
+ <!--thymeleaf에서는 모델에서 받아온 값을 태그 내에서 바로 사용이 가능하다.
+  기존 jsp에서는 태그를 새로 생성해서 매우 귀찮고 지저분한 방식으로 forEach문을 구현해야 했지만,
+  thymeleaf는 tr태그 내부에서 forEach문을 구현할 수 있다. 사용법도 기존의 Java나 javascript의
+  forEach문의 형태와 비슷하다. boardList는 컨트롤러에서 모델에 추가한 데이터이고 이를 board라는
+  변수로 각각 받아서 td태그에 사용할 수 있다. 또한 th:href라는 문법을 통해 동적으로 url로 리다이렉션 해줄 수 있다.
+  아래 코드에서는 글의 번호인 id를 localhost:8082/id의 형태로 요청한다. 
+  -->
+	<a href="/save">글쓰기</a>
+	<table>
+		<tr>
+			<th>번호</th> 
+			<th>제목</th>
+			<th>작성자</th>
+			<th>작성시간</th>
+			<th>조회수</th>
+		</tr>
+		<tr th:each="board: ${boardList}">
+			<td th:text="${board.id}"></td>
+			<td>
+				  <a th:text="${board.boardTitle}" th:href="@{|/{board.id}|}"></a>  <!--변수는 "${}"로 동적으로 삽입해 주지만 url은 "@{}"라는 방식으로 동적으로 삽입할 수 있다. 절대경로와 상대경로 모두 사용 가능  -->
+			</td>
+				  <td th:text="${board.boardWriter}"></td>
+      			  <td th:text="${board.createdAt}"></td>
+      			  <td th:text="${board.boardHits}"></td>
+			</tr>
+	</table>
+</body>
+</html>

@@ -1,0 +1,27 @@
+#spring.application.name=board
+#
+#spring.datasource.url=jdbc:mysql://localhost:3306/board
+#spring.datasource.username=root
+#spring.datasource.password=050700
+#
+#spring.jpa.hibernate.ddl-auto=update
+#spring.jpa.show-sql=true
+#spring.jpa.properties.hibernate.format_sql=true 
+#
+#server.port=8082
+
+# password 050700 = 오류 "050700" = 실행 잘 됨
+# 어플리케이션 포트 
+server:
+  port: 8082
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/highgarden_db?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: root
+    password: "050700" 
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  config-location: classpath:mybatis-config.xml

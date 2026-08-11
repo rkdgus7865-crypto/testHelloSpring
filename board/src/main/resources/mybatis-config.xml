@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<!--mybatis-config.xml에는 mybatis 와 관련된 환경설정 정보들을 기입할 수 있다 -->
+
+<configuration>
+
+    <typeAliases> <!--mybatis 에서 클래스정보를 가져오려면 전체경로를 사용해야 하는데 전체경로를 매번 적어주는 것은 귀찮기 때문에 축약어로 클래스를 읽어올 수 있도록 해주는 것이 typealiases 이다-->
+		
+        <!-- 클래스 alias 가 들어갈 공간  -->
+        <typeAlias type="com.myproject.board.dto.BoardDTO" alias="board"></typeAlias>
+			<!--예를 들어 com.highgarden.springboot_board.controller.indexController 라는 클래스에 접근하려면 기존에 는 경로를 전부 써주어야하지만 alias설정을 해놓으면 IndexController라는 축약어로 접근이 가능해진다-->
+    </typeAliases>
+</configuration>
+
+<!--board-mapper.xml에서 작성한 insert sql문의 매개변수 타입이 board였는데 이것은 BoardDTO클래스의
+alias(축약어)이다. alias를 설정하지 않으면 parameterType을 적을 때 마다 전체경로를 적어주어야 하기 때문에 매우 번거롭다. -->
