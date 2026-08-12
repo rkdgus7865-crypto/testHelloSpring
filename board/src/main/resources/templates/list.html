@@ -25,7 +25,7 @@
 	<a href="/save">글쓰기</a>
 	<table>
 		<tr>
-			<th>번호</th> 
+			<th>번호</th>
 			<th>제목</th>
 			<th>작성자</th>
 			<th>작성시간</th>
@@ -34,12 +34,14 @@
 		<tr th:each="board: ${boardList}">
 			<td th:text="${board.id}"></td>
 			<td>
-				  <a th:text="${board.boardTitle}" th:href="@{|/{board.id}|}"></a>  <!--변수는 "${}"로 동적으로 삽입해 주지만 url은 "@{}"라는 방식으로 동적으로 삽입할 수 있다. 절대경로와 상대경로 모두 사용 가능  -->
+				<!--  <a th:text="${board.boardTitle}" th:href="@{|/{board.id}|}"></a> 서버가 id 값을 못받아 오류 -->
+				 <a th:text="${board.boardTitle}" th:href="@{/{id}(id=${board.id})}"></a> 
+				<!--변수는 "${}"로 동적으로 삽입해 주지만 url은 "@{}"라는 방식으로 동적으로 삽입할 수 있다. 절대경로와 상대경로 모두 사용 가능  -->
 			</td>
-				  <td th:text="${board.boardWriter}"></td>
-      			  <td th:text="${board.createdAt}"></td>
-      			  <td th:text="${board.boardHits}"></td>
-			</tr>
+			<td th:text="${board.boardWriter}"></td>
+			<td th:text="${board.createdAt}"></td>
+			<td th:text="${board.boardHits}"></td>
+		</tr>
 	</table>
 </body>
 </html>

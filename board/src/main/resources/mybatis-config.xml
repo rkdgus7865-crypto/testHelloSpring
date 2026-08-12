@@ -10,7 +10,7 @@
 		
         <!-- 클래스 alias 가 들어갈 공간  -->
         <typeAlias type="com.myproject.board.dto.BoardDTO" alias="board"></typeAlias>
-			<!--예를 들어 com.highgarden.springboot_board.controller.indexController 라는 클래스에 접근하려면 기존에 는 경로를 전부 써주어야하지만 alias설정을 해놓으면 IndexController라는 축약어로 접근이 가능해진다-->
+			<!--예를 들어 com.myproject.board.dto.BoardDTO 라는 클래스에 접근하려면 기존에 는 경로를 전부 써주어야하지만 alias설정을 해놓으면 board 라는 축약어로 접근이 가능해진다-->
     </typeAliases>
 </configuration>
 

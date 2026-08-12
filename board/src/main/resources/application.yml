@@ -22,6 +22,8 @@ spring:
     username: root
     password: "050700" 
 
+
 mybatis:
   mapper-locations: classpath:mapper/*.xml
   config-location: classpath:mybatis-config.xml
+  #라고 설정해서 Spring Boot에게 MyBatis 설정은 이 파일을(mybatis-config.xml) 사용하고 Mapper XML은 이 위치에서 찾아
