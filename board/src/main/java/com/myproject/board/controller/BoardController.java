@@ -31,18 +31,26 @@ public class BoardController {
     
     					  // Post 요청으로 들어오는 /save 는 글을 DB에 저장하는 메서드
     @PostMapping("/save") // Post 요청을 받아서 해당 메서드로 매핑해줌 (save 라는 주소로 POST 요청이 오면 게시글 저장 작업을 실행 하라는 뜻) /save = 같은 주소 자체가 API의 사용 가능한 기능/통로라고 생각
-    public String save(BoardDTO boardDTO){ // save.html 에서 입력한 값을 Spring 이  BoardDTO에 담아줌.
-        boardService.save(boardDTO); // BoardController -> BoardService
+    public String save(BoardDTO boardDTO){ // save.html 에서 입력한 값을 Spring 이 BoardDTO에 담아줌.
+    	boardService.save(boardDTO); // BoardController -> BoardService
         return "redirect:/list"; // 글을 작성하면 리다이렉션이 되지 않음 반환 타입을 void -> String으로 변경하고
         					     // /list url로 리다이렉션 해주면 글작성 성공하면 localhost:8082/list로 페이지가 넘어감
     }
     
+    /**
+     게시글 리스트 보여주는 메서드
+     */
+    
     @GetMapping("/list") 
-    public String findAll(Model model) {
-    	List<BoardDTO> boardDTOList = boardService.findAll(); // 반환된 boardDTO가 담긴 리스트 형태의 자료구조를 boardDTOList라는 이름으로 모델에 담아서 반환 함
-    	model.addAttribute("boardList", boardDTOList);		  // Model 객체는 파라미터에 선언하면 스프링이 자동으로 생성해 준다.
-    	return "list";										  // DB에서 값을 성공적으로 반환받으면 list 페이지로 화면을 전환한다
+    public String findAll(Model model) { // Spring 이 Model 자동 생성, Controller에서 HTML로 데이터 전달할 때 사용 Model 사용 Model 방법이 제일 간단함
+    	List<BoardDTO> boardDTOList = boardService.findAll(); // boardDTOList = DB에서 전체 목록 가져옴 // 반환된 boardDTO가 담긴 리스트 형태의 자료구조를 boardDTOList라는 이름으로 모델에 담아서 반환 함
+    	model.addAttribute("boardList", boardDTOList);		  // HTML에서 boardList로 접근할 수 있도록 데이터 전달 boardList = key , boardDTOList = value(실제 넘기는값)
+    	return "list";										  // list.html 렌더링  // DB에서 값을 성공적으로 반환받으면 list 페이지로 화면을 전환한다
     }
+    
+    /**
+    게시글 조회수 증가, 게시글 상세보는 메서드
+    */
     
     @GetMapping("/{id}")
     public String findByID(@PathVariable("id") Long id, Model model) {// @PathVariable이라는 어노테이션을 사용하면 자동으로 url 요청을 변수에 담을 수 있다.

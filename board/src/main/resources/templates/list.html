@@ -30,8 +30,8 @@
 			<th>작성자</th>
 			<th>작성시간</th>
 			<th>조회수</th>
-		</tr>
-		<tr th:each="board: ${boardList}">
+		</tr>	
+		<tr th:each="board: ${boardList}"> <!--board 임시변수(임의로 정해도 됨)  ${boardList} = Controller에서 받은 전체목록 -->
 			<td th:text="${board.id}"></td>
 			<td>
 				<!--  <a th:text="${board.boardTitle}" th:href="@{|/{board.id}|}"></a> 서버가 id 값을 못받아 오류 -->
